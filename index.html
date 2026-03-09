@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naive Bayes Classification - Interactive Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📧 Naive Bayes Classification</h1>
+            <p class="subtitle">Text Classification with the Naive Bayes Algorithm</p>
+        </header>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class="step-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="step-info">
+                <span class="step-number">Step <span id="currentStep">1</span> of <span id="totalSteps">12</span></span>
+                <span class="step-title" id="stepTitle">Introduction to Naive Bayes</span>
+            </div>
+        </div>
+
+        <!-- Navigation (at top for easy access) -->
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" disabled>
+                <span class="btn-icon">←</span> Previous Step
+            </button>
+            <button class="btn btn-reset" id="resetBtn">
+                <span class="btn-icon">↺</span> Reset
+            </button>
+            <button class="btn btn-primary" id="nextBtn">
+                Next Step <span class="btn-icon">→</span>
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel -->
+            <div class="left-panel">
+                <div class="panel concept-panel">
+                    <h2>📚 Concept</h2>
+                    <div class="concept-content" id="conceptContent">
+                        <p class="placeholder">Click "Next Step" to begin...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="right-panel">
+                <div class="panel calculation-panel">
+                    <h2>🧮 Calculations</h2>
+                    <div class="calculation-content" id="calculationContent">
+                        <p class="placeholder">Calculations will appear here...</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Data Row: Training Data + Classify New Email side by side -->
+        <div class="data-row">
+            <div class="panel dataset-panel">
+                <h2>📋 Training Data: Email Classification</h2>
+                <div class="dataset-content">
+                    <table class="data-table" id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Class</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel classification-panel">
+                <h2>🎯 Classify New Email</h2>
+                <div class="classification-content" id="classificationContent">
+                    <div class="new-email" id="newEmail">
+                        <p class="placeholder">New email to classify will appear here...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Word Probabilities Panel -->
+        <div class="panel probabilities-panel">
+            <h2>📊 Word Probabilities</h2>
+            <div class="prob-tables">
+                <div class="prob-table-container">
+                    <h3 class="spam-header">🚫 P(word | Spam)</h3>
+                    <div class="prob-list" id="spamProbs"></div>
+                </div>
+                <div class="prob-table-container">
+                    <h3 class="ham-header">✅ P(word | Ham)</h3>
+                    <div class="prob-list" id="hamProbs"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Panel -->
+        <div class="panel result-panel" id="resultPanel" style="display: none;">
+            <h2>🏆 Classification Result</h2>
+            <div class="result-content" id="resultContent">
+            </div>
+        </div>
+
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
